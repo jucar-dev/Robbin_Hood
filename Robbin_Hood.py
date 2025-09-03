@@ -4,6 +4,7 @@ distange_menssage = """
 2. Blancas
 3. Rojas
 4. Amarillas
+
 Por favor, escoja el numero correspondiente a las marcas de las que juega el golfista: """
 
 distange = ["Azules", "Blancas", "Rojas", "Amarillas"]
@@ -29,8 +30,8 @@ def number_players(number):
     print(f"Cantidad de Golfistas {number}")
     print(f"Jugador {i+1}")
     name = input("Ingrese el nombre del jugador: ")
-    handicap = verify_number("Ingrese el handicap del jugador: ")
-    brands = verify_number(distange_menssage, 1, 4)
+    handicap = number_verification("Ingrese el handicap del jugador: ")
+    brands = number_verification(distange_menssage, 1, 4)
     player = Player(name.capitalize(), handicap, distange[brands-1])
     golfer.append(player)
 
@@ -42,7 +43,7 @@ def score_players(player):
   score = int(input("Ingrese el score: "))
   puts = int(input("Ingrese los puts: "))
   
-def verify_number(menssage, value_min = None, value_max = None):
+def number_verification(menssage, value_min = None, value_max = None):
   while True:
     try:
       number = int(input(menssage))
@@ -61,11 +62,11 @@ def verify_number(menssage, value_min = None, value_max = None):
 
 if __name__ == "__main__":
 
-  player_number = verify_number("Ingrese el numero de jugadores (maximo 4): ", 1, 4)
+  player_number = number_verification("Ingrese el numero de jugadores (maximo 4): ", 1, 4)
   
   game = number_players(player_number)
   i = 1;
   os.system("cls")
   for golfer in game:
-    print(f"\nJugador {i}\nNombre: {golfer.name} \nHandicap: {golfer.handicap} \nMarcas: {golfer.brands}")
+    print(f"Jugador {i}\nNombre: {golfer.name} \nHandicap: {golfer.handicap} \nMarcas: {golfer.brands}")
     i+=1
