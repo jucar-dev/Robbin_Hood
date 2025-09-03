@@ -1,3 +1,4 @@
+import os
 distange_menssage = """
 1. Azules
 2. Blancas
@@ -21,13 +22,15 @@ class Player:
   def show_round(self):
     print(f"Este es su score en el hoyo {self.hole}: golpes {self.score_hole} puts {self.puts}")
 
-def number_players(number):
-  golfer = []
+def number_players(number):  
+  golfer = []  
   for i in range (number):
+    os.system("cls")
+    print(f"Cantidad de Golfistas {number}")
     print(f"Jugador {i+1}")
     name = input("Ingrese el nombre del jugador: ")
-    handicap = verify_number(0,1,0)
-    brands = verify_number(0, 0, 1)
+    handicap = verify_number("Ingrese el handicap del jugador: ")
+    brands = verify_number(distange_menssage, 1, 4)
     player = Player(name.capitalize(), handicap, distange[brands-1])
     golfer.append(player)
 
@@ -39,40 +42,30 @@ def score_players(player):
   score = int(input("Ingrese el score: "))
   puts = int(input("Ingrese los puts: "))
   
-def verify_number(golfer, handicap, blands):
-
-  if golfer != 0:
-    menssage = "Por favor, ingrese el número de jugadores (máximo 4): "
-    option = True
-  elif handicap != 0:
-    menssage = "Por favor, ingrese el handicap del jugador: "
-    option = False
-  elif blands != 0:
-    menssage = distange_menssage
-    option = True
-
+def verify_number(menssage, value_min = None, value_max = None):
   while True:
     try:
       number = int(input(menssage))
-      if option:
-        if 1 <= number <= 4:
+      if value_max is not None and value_min is not None:
+        if value_min <= number <= value_max:
           break
         else:
-          print("\nEl número debe estar entre 1 y 4. Intente de nuevo.")
+          os.system("cls")
+          print(f"Ingrese un valor entero entre {value_min} y {value_max}")
       else:
         break
     except ValueError:
-      print("\nPor favor ingrese un valor numerico entero")
+      print("Ingrese un valor numerico")
 
-  return number
-      
+  return number      
 
 if __name__ == "__main__":
 
-  player_number = verify_number(1, 0, 0)
+  player_number = verify_number("Ingrese el numero de jugadores (maximo 4): ", 1, 4)
   
   game = number_players(player_number)
   i = 1;
+  os.system("cls")
   for golfer in game:
     print(f"\nJugador {i}\nNombre: {golfer.name} \nHandicap: {golfer.handicap} \nMarcas: {golfer.brands}")
     i+=1
