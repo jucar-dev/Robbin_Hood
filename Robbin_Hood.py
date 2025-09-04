@@ -7,7 +7,7 @@ distance_menssage = """
 
 Por favor, escoja el numero correspondiente a las marcas de las que juega el golfista: """
 
-opcions_menssage = """
+options_menssage = """
 1. Agregar Score
 2. Ver Score
 3. Modificar Score
@@ -15,19 +15,42 @@ opcions_menssage = """
 
 distance = ["Azules", "Blancas", "Rojas", "Amarillas"]
 
+score_menssage = """ 
+HOLE  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | TOTAL | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | TOTAL | SCORE |
+SCORE |   |   |   |   |   |   |   |   |   |       |    |    |    |    |    |    |    |    |    |       |       |
+PUTS  |   |   |   |   |   |   |   |   |   |       |    |    |    |    |    |    |    |    |    |       |       | 
+"""
+
 class Player:
   def __init__(self, name, handicap, brands):
     self.name = name
     self.handicap = handicap
     self.brands = brands
+    self.holes = []
+    self.scores = []
+    self.putts = []
 
   def score(self, hole, score_hole, putts):
-    self.hole = hole
-    self.score_hole = score_hole
-    self.putts = putts
+    self.holes.append(hole)
+    self.scores.append(score_hole)
+    self.putts.append(putts)
 
   def show_round(self):
-    print(f"Este es su score en el hoyo {self.hole}: golpes {self.score_hole} puts {self.putts}")
+    scores_round = [0 for i in range(18)]
+    putts_round  = [0 for i in range(18)]
+
+    sum_sr1 = sum(scores_round[:9])
+    sum_sr2 = sum(scores_round[9:])
+    sum_st = sum_sr1 + sum_sr2
+
+    sum_pr1 = sum(putts_round[:9])
+    sum_pr2 = sum(putts_round[9:])
+    sum_pt = sum_pr1 + sum_pr2
+
+    print("HOLE  | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | TOTAL | 10  | 11  | 12  | 13  | 14  | 15  | 16  | 17  | 18  | TOTAL | SCORE |")
+    print("SCORE | " + "  | ".join(map(str, scores_round[:9])) + f"  |   {sum_sr1}   |  " + "  |  ".join(map(str, scores_round[9:])) + f"  |   {sum_sr2}   |   {sum_st}   |")
+    print("PUTTS | " + "  | ".join(map(str,(putts_round[:9]))) + f"  |   {sum_pr1}   |  " + "  |  ".join(map(str,(putts_round[9:]))) + f"  |   {sum_pr2}   |   {sum_pt}   |")
+
 
 def number_players(number):  
   golfer = []  
@@ -69,8 +92,8 @@ def number_verification(menssage, value_min = None, value_max = None):
 
 def star_game(golfer):
   while True:
-    print(opcions_menssage)
-    option = number_verification("Ingrese la opcion que desea realizar: ", 1, 2)
+    print(options_menssage)
+    option = number_verification("Ingrese la opcion que desea realizar: ", 1, 3)
     if option == 1:
       score_players(golfer)
     if option == 2:
