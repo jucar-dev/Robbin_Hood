@@ -38,6 +38,10 @@ class Player:
   def show_round(self):
     scores_round = [0 for i in range(18)]
     putts_round  = [0 for i in range(18)]
+    
+    for i, hole in enumerate(self.holes):
+        scores_round[hole-1] = self.scores[i]
+        putts_round[hole-1]  = self.putts[i]
 
     sum_sr1 = sum(scores_round[:9])
     sum_sr2 = sum(scores_round[9:])
