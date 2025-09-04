@@ -49,12 +49,22 @@ class Player:
 
     sum_pr1 = sum(putts_round[:9])
     sum_pr2 = sum(putts_round[9:])
-    sum_pt = sum_pr1 + sum_pr2
+    sum_pt = sum_pr1 + sum_pr2   
+    
+    score_str = list(map(str, scores_round))
+    putts_str = list(map(str, putts_round))
+    card = []
 
-    print("HOLE  | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | TOTAL | 10  | 11  | 12  | 13  | 14  | 15  | 16  | 17  | 18  | TOTAL | SCORE |")
-    print("SCORE | " + "  | ".join(map(str, scores_round[:9])) + f"  |   {sum_sr1}   |  " + "  |  ".join(map(str, scores_round[9:])) + f"  |   {sum_sr2}   |   {sum_st}   |")
-    print("PUTTS | " + "  | ".join(map(str,(putts_round[:9]))) + f"  |   {sum_pr1}   |  " + "  |  ".join(map(str,(putts_round[9:]))) + f"  |   {sum_pr2}   |   {sum_pt}   |")
+    camp =     [" HOLE |" + "".join(f" {i:<2}|"for i in range(1, 10)) + " TOTAL |" + "".join(f" {i:<3}|"for i in range (10, 19)) +" TOTAL | SCORE |"]
+    p_score  = ["SCORE |" + "".join(f" {i:<2}|"for i in score_str[:9]) + f"   {sum_sr1:<3} |" + "".join(f" {i:<2} |"for i in score_str[9:])+ f"   {sum_sr2:<3} |" + f"   {sum_st:<3} |"]
+    p_putts =  ["PUTTS |" + "".join(f" {i:<2}|"for i in putts_str[:9]) + f"   {sum_pr1:<3} |" + "".join(f" {i:<2} |"for i in putts_str[9:])+ f"   {sum_pr2:<3} |" + f"   {sum_pt:<3} |"]
 
+    card.append(camp)
+    card.append(p_score)
+    card.append(p_putts)
+    
+    for j in card:
+      print(j)
 
 def number_players(number):  
   golfer = []  
