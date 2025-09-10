@@ -15,13 +15,16 @@ options_menssage = """
 
 distance = ["Azules", "Blancas", "Rojas", "Amarillas"]
 
-score_menssage = """ 
-HOLE  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | TOTAL | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | TOTAL | SCORE |
-SCORE |   |   |   |   |   |   |   |   |   |       |    |    |    |    |    |    |    |    |    |       |       |
-PUTS  |   |   |   |   |   |   |   |   |   |       |    |    |    |    |    |    |    |    |    |       |       | 
-"""
 
-class Player:
+m_blue =  ["18","14","6","16","10","2","4","8","12","17","7","3","9","1","11","5","13","15"]
+
+m_white = ["18","14","6","16","10","2","4","8","12","17","7","3","13","1","15","11","5","9"]
+
+m_yellow =["16","6","14","18","12","2","4","8","10","17","11","3","7","13","1","5","9","15"]
+
+m_red =   ["14","10","4","6","18","12","2","16","8","13","15","3","1","9","7","5","17","11"]
+
+class Player:                                                                     #Clase jugador
   def __init__(self, name, handicap, brands):
     self.name = name
     self.handicap = handicap
@@ -30,12 +33,12 @@ class Player:
     self.scores = []
     self.putts = []
 
-  def score(self, hole, score_hole, putts):
+  def score(self, hole, score_hole, putts):                                       #Agregar el score de cada hoyo con los putts
     self.holes.append(hole)
     self.scores.append(score_hole)
     self.putts.append(putts)
 
-  def show_round(self):
+  def show_round(self):                                                           #Imprimr la tarjeta de cada jugador
     scores_round = [0 for i in range(18)]
     putts_round  = [0 for i in range(18)]
     
@@ -62,9 +65,9 @@ class Player:
     card.append(camp)
     card.append(p_score)
     card.append(p_putts)
-    
+
     for j in card:
-      print(j)
+      print(j)    
 
 def number_players(number):  
   golfer = []  
@@ -82,6 +85,7 @@ def number_players(number):
 
 def score_players(golfer):
   for player in golfer:
+    os.system("cls")
     print(f"Jugador {player.name}")
     hole = number_verification("Ingrese el hoyo que esta jugando: ", 1, 18)
     score = number_verification("Ingrese la cantidad de golpes del hoyo (maximo 9): ", 0, 9)
@@ -112,8 +116,30 @@ def star_game(golfer):
       score_players(golfer)
     if option == 2:
       for player in golfer:
-        print(f"\nJugador {player.name}")
+        os.system("cls")
+        print(f"  Jugador {player.name}")
         player.show_round()
+        score_neto(golfer)
+
+def score_neto(golfer):
+  print("Funcion marcas")
+  for i in golfer:
+    if i.brands == "Azules":
+      x = i.handicap - 18
+      y = i.handicap - x
+      print(f"{i.name} Este jugador juega de azules {y} {x}")
+
+      for j in range (i.handicap):
+        print(f"En estos hoyos tiene ventaja {m_blue.index(str(j+1))+1}")
+        print(f"En estos hoyos tambien")
+      
+    elif i.brands == "Blancas":
+      print(f"{i.name} Este jugador juega de blancas")
+    elif i.brands == "Amarillas":
+      print(f"{i.name} Este jugador juega de amarillas")    
+    elif i.brands == "Rojas":
+      print(f"{i.name} Este jugador juega de rojas")
+  
 
 if __name__ == "__main__":
 
@@ -125,6 +151,7 @@ if __name__ == "__main__":
   for j in golfer:
     print(f"Jugador {i}\nNombre: {j.name} \nHandicap: {j.handicap} \nMarcas: {j.brands}\n")
     i+=1
+  score_neto(golfer)  
   star_game(golfer)
   
   
